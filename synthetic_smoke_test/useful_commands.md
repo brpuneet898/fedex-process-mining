@@ -1,8 +1,10 @@
+# Month-1 verification commands (synthetic only)
+
+Run from the **repository root**, using Python 3.13.7 (exact patch version). See [`verification/README.md`](../verification/README.md) for the three-commit workflow and exact commands.
+
+```powershell
+py -3.13 --version
+py -3.13 verification/verify_month1.py
 ```
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python generate_synthetic_log.py --seed 42 --cases 200 --out data
-python -m pytest tests -v
-python run_pm4py_smoke_test.py --input data/synthetic_events.csv --out outputs
-```
+
+The source patch must already be committed and the checkout clean. The runner creates a new isolated virtual environment and executes the full test suite and two smoke runs. Never pass real data. Do not cite old results as the corrected evidence.
