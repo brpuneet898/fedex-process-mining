@@ -1,34 +1,37 @@
-# FedEx Process Mining Extension — First Internal Checkpoint Submission
+# FedEx Process Mining Extension — Month-1 scientific verification checkpoint
 
-## Executive submission note
-This package responds to the professor's conditional approval of the Month-1 kickoff direction, aligned with the signed-off research proposal and Technical Annexe. It does **not** assert that a formal extension order, budget activation, data access, selected corridor, real event sample, scan-code glossary, secure environment or reporting/publication permission has been confirmed. The originally requested checkpoint date was **16 October 2026, if feasible**; subsequent dates should follow the Centre-confirmed formal start.
+## Submission scope and status
+This checkpoint responds to the professor's targeted scientific corrections at reviewed commit `2d0fc508d2beb3e5f5766cd42885e391015b43dc`. The six preparatory deliverables remain provisional. The Scenario B budget preference and conditional data-request approval remain unchanged; neither is an authorization to access operational data. This revision does not reopen those decisions or assert that written access, corridor selection, secure environment, confidentiality, or reporting/publication permission has been established.
+
+**Scientific gate: OPEN pending successful execution, committed evidence and professor review.** The historical run was synthetic. Updated results must be regenerated from the corrected source; do not cite historical prefix counts as current.
 
 ## Scope to preserve
-**One selected origin hub → one principal line-haul corridor → one selected destination hub**; one pseudonymous individual shipment trace (multi-piece interpretation pending); event-log construction; later process discovery and evidence-based Month-2 Go / Conditional Go / No-Go. The independent Transportation Science research track remains separate.
+One selected origin hub → one principal line-haul corridor → one selected destination hub; one pseudonymous individual shipment trace (multi-piece interpretation pending); later evidence-based Month-2 Go / Conditional Go / No-Go. The independent Transportation Science research track remains separate.
 
-## Included artifacts and what they do
-1. **`01_Data_Readiness_Authorization_Matrix.md`:** concise authorization/readiness matrix and Centre-mediated data-request checklist, with pending gates explicitly marked.
-2. **`02_Event_Schema_v0.1.csv`:** provisional machine-readable field dictionary. Each row records name, type, event/case level, meaning, source, availability, missing-value rule, canonical transformation, priority and issues needing clarification. It is **not** FedEx schema v1.0.
-3. **`03_FedEx_Scan_Code_Mapping_Questions.md`:** structured, Centre-routed questions on code semantics, boundaries, identifiers, multi-piece shipments, timezone/order, repeats, exceptions, outcomes, normative reference and permissions.
-4. **`04_Data_Quality_Audit_Plan.md`:** planned audit, exact signed-off feasibility thresholds, denominators, completeness/censoring safeguards and future decision framework; **no measured results**.
-5. **`05_Month1_Checkpoint_Summary.md`:** this handoff note identifying what is complete versus awaiting authorization.
-6. **`06_Synthetic_PM4Py_Smoke_Test_Plan.md`:** optional conceptual smoke-test design with artificial data only; **plan, not executed results**.
+## Six preparatory deliverables (actual repository filenames)
+1. [`Data_Readiness_Authorization_Matrix.md`](Data_Readiness_Authorization_Matrix.md): authorization/readiness matrix and Centre-mediated request checklist.
+2. [`Event_Schema_v0.1.csv`](Event_Schema_v0.1.csv): provisional machine-readable schema; not an approved FedEx schema v1.0.
+3. [`FedEx_Scan_Code_Mapping_Questions.md`](FedEx_Scan_Code_Mapping_Questions.md): Centre-routed operational mapping and semantics questions.
+4. [`Data_Quality_Audit_Plan.md`](Data_Quality_Audit_Plan.md): planned quality audit, denominators, thresholds, censoring safeguards and decision rules; no empirical measurements.
+5. [`Month1_Checkpoint_Summary.md`](Month1_Checkpoint_Summary.md): this submission note.
+6. [`Synthetic_PM4Py_Smoke_Test_Plan.md`](Synthetic_PM4Py_Smoke_Test_Plan.md): artificial-only design and executable verification specification.
 
-## Current status and next actions
-| Topic | Checkpoint outcome | Dependency / proposed next owner |
-|---|---|---|
-| Preparatory artifacts | Drafts ready for professor's review | Professor to request edits/approve use |
-| Formal start/order/budget | Not confirmed in supplied evidence | Centre, via professor |
-| Specific pilot corridor and permitted field inventory | Not selected/verified | Approved FedEx liaison through Centre |
-| Written data and confidentiality authorizations | Not established | Centre / FedEx owner |
-| Approved secure/private environment | Not established | Centre IT/data governance |
-| Scan-code mapping, service deadline, multi-piece unit and terminal rules | Questions prepared, **not answered** | Authorized domain reviewer |
-| Actual case/event counts, missingness, failure incidence and coverage | **Not measured** | After authorized extract in secure environment |
-| DFG/Inductive Miner/real dwell/conformance | **Not performed** | After real sample, mappings and normative reference as applicable |
-| Month-2 decision | **Not yet assessable** | Evidence-based review after appropriate access and audit |
+## Scientific corrections and evidence
+| Professor's requirement | Implementation / evidence |
+|---|---|
+| P1/P2/P3 leakage | `synthetic_smoke_test/prediction_prefixes.py` projects to permitted raw fields, filters event occurrence AND ingestion before deduplication, uses versioned deadline availability, and exports exact conventional/process-aware predictor allowlists. The actual predictor interface is tested under truncation, future perturbations, delayed reporting, unknown availability, and deadline revisions. |
+| Reproducibility | `.python-version`, `requirements.txt`, `verification/verify_month1.py` and `verification/README.md` specify the clean run. Successful execution produces `verification/evidence/` with actual logs, package freeze, JUnit results, SHA-256 and a run manifest. |
+| Traceability | The six filenames above match the repository. `verification/build_evidence_index.py` creates `Month1_Evidence_Index.md` after the output commit, with immutable source/output links and verified committed artifact hashes. |
+| Synthetic/empirical separation | Full-trace outputs are retrospective synthetic descriptions only. Predictors are isolated from retrospective dwell, outcomes and final deadline. No model trained, no FedEx data accessed or evaluated. |
 
-## Decisions requested at this checkpoint
-1. Approve or revise the proposed checklist before Centre coordination; identify authorized data owner and contact protocol.
-2. Clarify formal extension dates, budget if applicable, secure environment, analysis confidentiality and permitted internal/external reporting.
-3. Confirm whether schema v0.1 and questions can be circulated for operational review; resolve the multi-piece case-unit and deadline/outcome semantics before schema freeze.
-4. Confirm appropriate timing for obtaining an authorized sample, conducting the measured audit, and holding the formal Month-2 feasibility gate.
+## Current status and dependencies
+| Topic | Status |
+|---|---|
+| Preparatory documents | Present; subject to professor/authorized domain review |
+| Synthetic discovery and quality checks | Historical evidence exists; corrected clean run required |
+| Updated prediction eligibility | Receipt-time convention; late stage anchors rejected when downstream/terminal state already observable; synthetic P1 is an origin-sort proxy, not validation of a real scheduled departure rule |
+| Actual corridor, scan codes, shipment unit, commitment history, outcome semantics | Not verified; await authorized domain confirmation |
+| Empirical completeness, failures, conformance, predictive performance | Not measured; not inferred from synthetic results |
+| Real data access and Month-2 feasibility | Not authorized by this package; written authorization and approved secure environment required |
+
+After the successful run, commit the regenerated files, generate and commit the pinned evidence index, and send the final commit hash plus the generated verification summary. No gate closure is claimed before professor review.

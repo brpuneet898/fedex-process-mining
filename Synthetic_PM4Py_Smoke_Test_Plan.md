@@ -1,52 +1,45 @@
 # FedEx Process Mining Extension — Strictly Synthetic PM4Py Smoke-Test Plan
 
 ## 1. Purpose and restrictions
-Demonstrate that the planned Python/PM4Py software pipeline can ingest a **fully artificial** shipment-event table, derive a Directly-Follows Graph (DFG), run Inductive Miner, summarize trace variants, and calculate simple dwell/rehandling measures. The exercise is **not** a FedEx process reconstruction, an audit of FedEx quality or an SOP-conformance finding. No protected route, scan, SOP, case or operational field values may be used. Public repository use requires prior internal clearance even though the example is synthetic.
+Demonstrate that Python/PM4Py can ingest a fully artificial shipment-event table, derive a Directly-Follows Graph (DFG), run Inductive Miner, summarize trace variants, and calculate simple dwell/rehandling measures. The exercise is **not** a FedEx reconstruction, quality audit, SOP-conformance finding or model-performance evaluation. No protected route, scan, SOP, case or operational values may be used. Public repository use remains subject to internal clearance; do not publish unauthorized material.
 
 ## 2. Artificial toy workflow
-Use neutral fictitious facility labels `HUB_A`, `CORRIDOR_X`, `HUB_B` (not real codes) and invented events:
+Fictitious facilities `HUB_A`, `CORRIDOR_X`, `HUB_B`; invented activities:
+
 `origin_arrival → origin_sort → load → linehaul_departure → destination_arrival → destination_sort → onward_handoff`.
-Simulated disruptions may include extra `origin_sort` (actual rehandling), an `exception_recorded → recovery_recorded` loop, longer delay before departure, missed synthetic movement/reassignment, diversion, return and a terminal failure. Generated outcome proportions, dwell times and dates are **assumed parameters chosen for software testing**, never empirical FedEx estimates.
 
-## 3. Artificial schema and data generation
-Generate a deterministic set of fictional cases with a fixed random seed; e.g., 100–300 illustrative cases, clearly parameterized rather than a claimed expected shipment volume. Use keys `case_id`, `raw_event_code` (invented `SIM_*` codes), `canonical_activity`, `event_timestamp_utc`, `event_timezone_raw`, `facility_id`, `corridor_id`, `event_id`, `exception_flag`, `recovery_flag`, `case_start_flag`, `terminal_event_flag`, `completion_status`, `service_deadline_utc`, `extraction_timestamp_utc`. Add versioned toy plans and piece IDs only to verify optional handling; do not fill all conditional fields with made-up values in the real schema. Keep separate **generator ground truth** (injected failure, duplicate, exception, missingness and simulated event) from observed synthetic event logs.
+Implemented scenarios (seed 42, 200 cases, 20 of each): normal, rework, recovered exception, terminal failure, censored, duplicate, missing timestamp, late ingestion, revised deadline, unmapped code. Frequencies, durations and dates are arbitrary software-test parameters, never empirical estimates. Diversion, returns, reassignment, missing timezone and simulated drift are possible future extensions, not claimed as implemented here.
 
-Test scenarios (toggle independently): clean normal paths; repeated true sorting with distinct IDs; exact duplicated event IDs; missing timestamp/timezone; out-of-order ingestion vs valid occurrence time; missing terminal scan/right-censored case; late event entry; exception with recovery before deadline; unrecovered terminal exception; amended synthetic deadline; and concept drift between synthetic periods.
+## 3. Artificial schema and observation contract
+Original event fields remain; `deadline_snapshot_utc` and `deadline_snapshot_available_utc` provide explicit synthetic deadline version history. The initial deadline becomes available at origin-entry receipt; the revision becomes available at destination-sort receipt. `service_deadline_utc` is a retrospective final commitment and `completion_status` is a retrospective outcome; both are deliberately excluded from the predictor interface. Ground truth is a separate file for generator testing, never a predictor input. Event activity, location and corridor in this toy generator are assumed immutable and available on receipt. A real system would require approved field-level provenance, plan versioning, availability timestamps and scan mappings; the toy contract does not establish those properties for FedEx.
 
-## 4. Intended execution steps
-1. **Generate:** `python generate_synthetic_log.py --seed 42 --cases 200 --out data/synthetic_events.csv` (illustrative future command, not evidence of an existing script).
-2. **Validate/canonicalize:** preserve original synthetic code and timestamps; normalize event times to UTC; flag unrecognized codes and missingness; record duplicate decisions with event IDs. Never eliminate genuine handling repetitions.
-3. **Build event log:** sort by `case_id`, occurrence timestamp and documented deterministic tie-break; convert to PM4Py DataFrame/event log with case ID, activity and timestamp keys.
-4. **Discover:** construct DFG with counts/performance and Inductive Miner Petri net or process tree; export visualizations only if dependencies/renderer are available.
-5. **Summarize:** rank full-case variants; describe synthetic event/case counts and durations, adjacent-event dwell distributions and count of rehandling loops; separately report incomplete traces.
-6. **Check reference distinction:** the toy workflow is a **synthetic generator specification**. Optional conformity to that toy workflow tests code only; never label it FedEx normative compliance.
-7. **Partition test:** create non-overlapping chronological train/validation/test *shipment sets*; assert no case spans partitions; create event prefixes at invented P1/P2/P3 points and assert no future event/updated outcome/deadline leaks into early prefixes.
+## 4. Point-in-time prediction policy
+| Stage | Synthetic anchor | Cutoff |
+|---|---|---|
+| P1 | First valid origin-sort receipt | Receipt timestamp; reject if line-haul departure or later stage/terminal is already observable |
+| P2 | First valid line-haul departure receipt | Receipt timestamp; reject if destination entry or later stage/terminal is already observable |
+| P3 | First valid destination-arrival receipt | Receipt timestamp; reject if terminal is already observable |
 
-## 5. Smoke-test acceptance assertions
-| Check | Expected test behavior (synthetic only) |
+P1 approximates the proposed origin processing point; this generator lacks a scheduled departure field, so eligibility before planned departure cannot be empirically certified. Occurrence and ingestion must both be valid and no later than the cutoff; ingestion earlier than occurrence is invalid. Simultaneously received events are observable together. A delayed earlier scan cannot create a retroactive prediction. Exact projected duplicate rows collapse only after the as-of filter; conflicting observable IDs fail closed. Missing ingestion means not observable. Select the latest explicitly published deadline version from visible records; if absent, report unknown deadline/slack rather than using a final value. Conflicting versions at the same publication time fail closed.
+
+`prediction_prefixes.py` enforces separate conventional and added process columns. Features include current facility/corridor, deadline availability and slack, observed activity/count, elapsed time, observed adjacent dwell, time since latest event, repeated sorts, exception and recovery counts. The last event has no forward dwell value. Unknown fields, IDs, stage timestamps, outcomes, final deadline, truth scenario, extraction data, and retrospective next-event dwell are not model inputs. Prefix metadata are exported separately; no supervised model is fit. Real label maturity, censoring and train-only feature/reference estimation remain later tasks.
+
+## 5. Execution and acceptance
+Use the pinned clean procedure in [`verification/README.md`](verification/README.md). The runner regenerates the artificial data, executes the full pytest suite without skips, runs PM4Py twice, compares deterministic outputs, checks actual discovery counts and records hashes of every output. Full-trace cleaning, DFG and variants use retrospective events only; that table must never enter a prediction model.
+
+| Check | Required evidence |
 |---|---|
-| Trace identity | Every case's permitted event IDs grouped consistently; no case crosses temporal partitions |
-| Date handling | Converted UTC timestamps match injected truth, with explicit flags for invalid/ambiguous times |
-| Mapping | Every known invented `SIM_*` code maps deterministically; unknown code remains unmapped |
-| Genuine rehandling | Distinct-ID repeated sorts survive and appear in trace variants/rework counts |
-| Accidental duplicate | Exact duplicate-ID copy is flagged without silently discarding audit evidence |
-| Incomplete cases | Censored cases stay unlabelled for supervised outcomes |
-| Exception/recovery | Injected recovered case distinguishes recovery from terminal failure |
-| Discovery | Nonempty DFG and Inductive Miner output for valid synthetic traces; common injected normal path observed |
-| Dwell | No negative dwell after valid event occurrence ordering; deliberately flawed scans are reported |
-| Leakage | Pre-P1/P2/P3 features cannot access subsequently observed events/outcome status |
-| Reproducibility | Fixed seed yields stable generation and summary counts |
+| Case identity and temporal split | All prefixes of a shipment share its 60/20/20 case-start split |
+| Mapping and duplicates | Invented codes, missing/unmapped scans, distinct-ID rehandling, duplicate records audited |
+| Censoring and recovery | Incomplete cases not fabricated as successes; recovered exception separate |
+| Discovery | Actual nonempty DFG and parseable Inductive Miner PNML |
+| P1/P2/P3 point-in-time features | Explicit independent expected values, truncation equivalence, future-event/outcome/final-deadline mutation invariance, late/missing ingestion, known vs unknown deadline revisions, same-time and terminal boundaries, allowlist tests |
+| Reproducibility | Python and dependencies pinned; clean full pytest log; SHA-256 manifest; independent repeated runs; PNML may have unstable internal IDs and is hashed per run |
 
-## 6. Proposed code organization if approved for implementation
-```
-synthetic_smoke_test/
-  README.md                    # Labels all content synthetic
-  requirements.txt             # Version-pinned Python, pandas, pm4py
-  generate_synthetic_log.py
-  validate_and_build_log.py
-  run_pm4py_smoke_test.py
-  tests/test_synthetic_pipeline.py
-  data/                       # Only demonstrably synthetic records
-  outputs/                    # Only demonstrably synthetic artifacts
-```
-The above is a **proposed file tree**, not a claim that the scripts or figures are included in this checkpoint package.
+## 6. Actual repository organization
+- Root: `requirements.txt`, `.python-version`, `Month1_Checkpoint_Summary.md`, this plan and the other four preparatory deliverables.
+- `synthetic_smoke_test/`: generator, retrospective validation, point-in-time feature module, PM4Py runner, tests, `data/` and `outputs/`.
+- `verification/`: execution and evidence-index scripts; generated `evidence/` after successful verification.
+- Root `Month1_Evidence_Index.md`: generated after the evidence commit; immutable GitHub links for all six preparatory documents, source and results.
+
+The reviewed historical files are not replaced by claims of execution. The corrected source must actually run and the new evidence must be committed before requesting scientific gate closure. Synthetic findings demonstrate software behavior under artificial assumptions only.
