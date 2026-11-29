@@ -8,7 +8,7 @@ PM4Py version: `2.7.23.11`
 Cases: **200**; valid mapped event rows: **1300**.
 DFG edges: **12**; full-trace variants: **6**.
 Cases containing repeated origin sorting: **20**.
-Median adjacent-event dwell (minutes): **61.00**.
+Median adjacent-event dwell (minutes, retrospective): **61.00**.
 
 ## Synthetic quality checks
 
@@ -20,7 +20,8 @@ Median adjacent-event dwell (minutes): **61.00**.
 - censored_cases: 20
 - recovered_cases: 20
 - split_case_counts: {'train': 120, 'validation': 40, 'test': 40}
-- prediction_prefix_cases: {'P1': 160, 'P2': 180, 'P3': 160}
+- prediction_prefix_cases: {'P1': 140, 'P2': 180, 'P3': 160}
+- prediction_clock: anchor ingestion time; occurrence AND ingestion <= cutoff
 - clean_rows: 1300
 - synthetic_only: True
 
@@ -28,8 +29,8 @@ Median adjacent-event dwell (minutes): **61.00**.
 
 - 80 cases: origin_arrival > origin_sort > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff
 - 40 cases: origin_arrival > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff
-- 20 cases: origin_arrival > origin_sort > origin_sort > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff
 - 20 cases: origin_arrival > origin_sort > exception_recorded > recovery_recorded > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff
+- 20 cases: origin_arrival > origin_sort > load > linehaul_departure
 - 20 cases: origin_arrival > origin_sort > load > terminal_failure
 
 ## Files
@@ -38,5 +39,8 @@ Median adjacent-event dwell (minutes): **61.00**.
 - `synthetic_inductive_model.pnml`: PM4Py-discovered synthetic model
 - `synthetic_variants.csv`: artificial trace variants
 - `smoke_test_results.json`: machine-readable summary
+- `clean_synthetic_events.csv`: retrospective descriptive table; NEVER predictor input
+- `prediction_features.csv`: explicit point-in-time feature allowlist; no labels
+- `prediction_prefix_index.csv`: row-aligned metadata (not predictor columns)
 
 No empirical FedEx operational effects, data quality, process compliance, or model accuracy are claimed.

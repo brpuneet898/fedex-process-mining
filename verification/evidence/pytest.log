@@ -1,0 +1,41 @@
+
+$ C:\Users\brpun\AppData\Local\Temp\fedex-month1-arv_o2ms\venv\Scripts\python.exe -m pytest -v -ra --junitxml=C:\Users\brpun\AppData\Local\Temp\fedex-month1-arv_o2ms\evidence\pytest.xml synthetic_smoke_test/tests
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\brpun\AppData\Local\Temp\fedex-month1-arv_o2ms\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\brpun\AppData\Local\Temp\fedex-month1-arv_o2ms\source
+collecting ... collected 28 items
+
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_asof_oracle[P1-12-10-2-10] PASSED [  3%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_asof_oracle[P2-32-30-4-30] PASSED [  7%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_asof_oracle[P3-62-60-5-60] PASSED [ 10%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_future_mutation_and_truncation[P1-12] PASSED [ 14%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_future_mutation_and_truncation[P2-32] PASSED [ 17%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_future_mutation_and_truncation[P3-62] PASSED [ 21%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_late_missing_and_future_events[P1-12] PASSED [ 25%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_late_missing_and_future_events[P2-32] PASSED [ 28%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_late_missing_and_future_events[P3-62] PASSED [ 32%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_deadline_version_availability[P1-12] PASSED [ 35%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_deadline_version_availability[P2-32] PASSED [ 39%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_deadline_version_availability[P3-62] PASSED [ 42%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_late_anchor_and_terminal_eligibility PASSED [ 46%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_same_cutoff_included_and_known_signal_changes PASSED [ 50%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_conflicting_visible_duplicates_fail_closed PASSED [ 53%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_allowlists_are_exact_and_nested PASSED [ 57%]
+synthetic_smoke_test/tests/test_prediction_leakage.py::test_generated_revision_not_backfilled_into_predictors PASSED [ 60%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_repeatability PASSED [ 64%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_fixed_seed_differs PASSED [ 67%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_scenarios_present PASSED [ 71%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_injected_anomalies_and_cleaning PASSED [ 75%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_rehandling_retained PASSED [ 78%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_partition_disjoint_and_chronological PASSED [ 82%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_prefix_cutoffs PASSED [ 85%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_incomplete_not_labelled_success PASSED [ 89%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_recovery_not_failure PASSED [ 92%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_file_manifest PASSED [ 96%]
+synthetic_smoke_test/tests/test_synthetic_pipeline.py::test_pm4py_inductive_and_dfg PASSED [100%]
+
+- generated xml file: C:\Users\brpun\AppData\Local\Temp\fedex-month1-arv_o2ms\evidence\pytest.xml -
+============================= 28 passed in 9.93s ==============================
+
+[exit 0]

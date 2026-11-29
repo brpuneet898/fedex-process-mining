@@ -12,10 +12,11 @@
     "test": 40
   },
   "prediction_prefix_cases": {
-    "P1": 160,
+    "P1": 140,
     "P2": 180,
     "P3": 160
   },
+  "prediction_clock": "anchor ingestion time; occurrence AND ingestion <= cutoff",
   "clean_rows": 1300,
   "synthetic_only": true
 }

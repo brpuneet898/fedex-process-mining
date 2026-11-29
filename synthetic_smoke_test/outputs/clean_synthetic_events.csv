@@ -1,4 +1,4 @@
-case:concept:name,event_id,concept:name,time:timestamp,facility_id,dwell_minutes
+case:concept:name,event_id,concept:name,time:timestamp,facility_id,retrospective_dwell_minutes
 SIM_CASE_00000,SIM_CASE_00000_EV_00,origin_arrival,2026-01-01 00:00:00+00:00,HUB_A,35.0
 SIM_CASE_00000,SIM_CASE_00000_EV_01,origin_sort,2026-01-01 00:35:00+00:00,HUB_A,76.0
 SIM_CASE_00000,SIM_CASE_00000_EV_02,load,2026-01-01 01:51:00+00:00,HUB_A,69.0

@@ -21,10 +21,11 @@
       "test": 40
     },
     "prediction_prefix_cases": {
-      "P1": 160,
+      "P1": 140,
       "P2": 180,
       "P3": 160
     },
+    "prediction_clock": "anchor ingestion time; occurrence AND ingestion <= cutoff",
     "clean_rows": 1300,
     "synthetic_only": true
   },
@@ -38,11 +39,11 @@
       "cases": 40
     },
     {
-      "variant": "origin_arrival > origin_sort > origin_sort > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff",
+      "variant": "origin_arrival > origin_sort > exception_recorded > recovery_recorded > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff",
       "cases": 20
     },
     {
-      "variant": "origin_arrival > origin_sort > exception_recorded > recovery_recorded > load > linehaul_departure > destination_arrival > destination_sort > onward_handoff",
+      "variant": "origin_arrival > origin_sort > load > linehaul_departure",
       "cases": 20
     },
     {

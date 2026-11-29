@@ -1,0 +1,49 @@
+
+[93m============================================================[0m
+
+  Welcome to [96mPM4Py[0m — Community Version
+  Open-Source License (AGPL v3)
+
+  📚 Docs & Examples:
+     https://processintelligence.solutions/pm4py
+
+  ⚖️  [93mLicense: AGPL v3 — Commercial use requires open-sourcing your application.[0m
+     Business use without open-sourcing? A commercial license is available:
+     https://processintelligence.solutions/pm4py#licensing
+
+[93m============================================================[0m
+
+3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]
+Windows-11-10.0.26300-SP0
+AMD64
+PM4Py 2.7.23.11
+
+colorama==0.4.6
+contourpy==1.3.2
+cvxopt==1.3.2
+cycler==0.12.1
+fonttools==4.58.2
+graphviz==0.21
+iniconfig==2.1.0
+kiwisolver==1.4.8
+lxml==5.4.0
+matplotlib==3.10.3
+networkx==3.4.2
+numpy==2.3.5
+packaging==25.0
+pandas==2.2.3
+pillow==11.2.1
+pip==25.2
+pluggy==1.6.0
+pm4py==2.7.23.11
+Pygments==2.19.2
+pyparsing==3.2.3
+pytest==9.0.2
+python-dateutil==2.9.0.post0
+pytz==2025.2
+scipy==1.15.3
+setuptools==80.9.0
+six==1.17.0
+tqdm==4.67.1
+tzdata==2025.2
+wheel==0.45.1
